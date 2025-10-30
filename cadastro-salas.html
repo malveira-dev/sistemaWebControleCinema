@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro de Salas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="menu">
+    <a href="index.html">Início</a>
+    <a href="cadastro-filmes.html">Cadastro de Filmes</a>
+    <a href="cadastro-salas.html">Cadastro de Salas</a>
+    <a href="cadastro-sessoes.html">Cadastro de Sessões</a>
+    <a href="venda-ingressos.html">Venda de Ingressos</a>
+    <a href="sessoes.html">Listagem de Sessões</a>
+  </nav>
+
+  <main class="container">
+    <h1>Cadastro de Salas</h1>
+
+    <form id="form-sala">
+      <label>Nome da Sala
+        <input type="text" id="nome-sala" required />
+      </label>
+
+      <label>Capacidade
+        <input type="number" id="capacidade" min="1" required />
+      </label>
+
+      <label>Tipo
+        <select id="tipo-sala">
+          <option value="2D">2D</option>
+          <option value="3D">3D</option>
+          <option value="IMAX">IMAX</option>
+        </select>
+      </label>
+
+      <button type="submit">Salvar Sala</button>
+    </form>
+
+    <section>
+      <h2>Salas Cadastradas</h2>
+      <ul id="lista-salas"></ul>
+    </section>
+  </main>
+
+  <script src="scripts.js"></script>
+  <script>
+    document.getElementById('form-sala').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const sala = {
+        id: generateId(),
+        nome: document.getElementById('nome-sala').value.trim(),
+        capacidade: Number(document.getElementById('capacidade').value),
+        tipo: document.getElementById('tipo-sala').value
+      };
+      saveToStorageArray('salas', sala);
+      this.reset();
+      renderSalas();
+      alert('Sala salva!');
+    });
+
+    function renderSalas() {
+      const ul = document.getElementById('lista-salas');
+      ul.innerHTML = '';
+      const salas = getStorageArray('salas');
+      salas.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = `${s.nome} - ${s.tipo} - ${s.capacidade} lugares`;
+        ul.appendChild(li);
+      });
+    }
+
+    renderSalas();
+  </script>
+</body>
+</html>

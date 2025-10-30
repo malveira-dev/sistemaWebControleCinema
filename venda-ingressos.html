@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Venda de Ingressos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="menu">
+    <a href="index.html">Início</a>
+    <a href="cadastro-filmes.html">Cadastro de Filmes</a>
+    <a href="cadastro-salas.html">Cadastro de Salas</a>
+    <a href="cadastro-sessoes.html">Cadastro de Sessões</a>
+    <a href="venda-ingressos.html">Venda de Ingressos</a>
+    <a href="sessoes.html">Listagem de Sessões</a>
+  </nav>
+
+  <main class="container">
+    <h1>Venda de Ingressos</h1>
+
+    <form id="form-venda">
+      <label>Sessão
+        <select id="venda-sessao"></select>
+      </label>
+
+      <label>Nome do Cliente
+        <input type="text" id="cliente-nome" required />
+      </label>
+
+      <label>CPF
+        <input type="text" id="cliente-cpf" />
+      </label>
+
+      <label>Assento (ex: A10)
+        <input type="text" id="assento" required />
+      </label>
+
+      <label>Tipo de Pagamento
+        <select id="pagamento">
+          <option value="Cartão">Cartão</option>
+          <option value="Pix">Pix</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </label>
+
+      <button type="submit">Confirmar Venda</button>
+    </form>
+
+    <section>
+      <h2>Vendas realizadas</h2>
+      <ul id="lista-ingressos"></ul>
+    </section>
+  </main>
+
+  <script src="scripts.js"></script>
+  <script>
+    // preencher select com sessoes
+    function preencherSessoesSelect() {
+      populateSessaoOptions('venda-sessao');
+      // se veio sessaoId via query param, seleciona-a
+      const params = new URLSearchParams(location.search);
+      const sid = params.get('sessaoId');
+      if (sid) {
+        const sel = document.getElementById('venda-sessao');
+        sel.value = sid;
+      }
+    }
+
+    document.getElementById('form-venda').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const ingresso = {
+        id: generateId(),
+        sessaoId: document.getElementById('venda-sessao').value,
+        clienteNome: document.getElementById('cliente-nome').value.trim(),
+        cpf: document.getElementById('cliente-cpf').value.trim(),
+        assento: document.getElementById('assento').value.trim(),
+        pagamento: document.getElementById('pagamento').value,
+        dataVenda: new Date().toISOString()
+      };
+      saveToStorageArray('ingressos', ingresso);
+      this.reset();
+      preencherSessoesSelect();
+      renderIngressos();
+      alert('Venda registrada!');
+    });
+
+    function renderIngressos() {
+      const ul = document.getElementById('lista-ingressos');
+      ul.innerHTML = '';
+      const ingressos = getStorageArray('ingressos');
+      const sessoes = getStorageArray('sessoes');
+      const filmes = getStorageArray('filmes');
+      const salas = getStorageArray('salas');
+
+      if (ingressos.length === 0) {
+        ul.innerHTML = '<li>Nenhuma venda realizada.</li>';
+        return;
+      }
+
+      ingressos.forEach(i => {
+        const sess = sessoes.find(s => s.id === i.sessaoId) || {};
+        const filme = filmes.find(f => f.id === sess.filmeId) || { titulo: '—' };
+        const sala = salas.find(s => s.id === sess.salaId) || { nome: '—' };
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${i.clienteNome}</strong> — ${i.assento} — ${filme.titulo} — ${sala.nome} — ${formatDateTime(sess.datahora)} — Pag: ${i.pagamento}`;
+        ul.appendChild(li);
+      });
+    }
+
+    // init
+    preencherSessoesSelect();
+    renderIngressos();
+  </script>
+</body>
+</html>

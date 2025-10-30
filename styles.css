@@ -1,0 +1,216 @@
+/* ---------- Paleta e estilo base ---------- */
+:root {
+  --primary: #0078d7;
+  --primary-dark: #005fa3;
+  --accent: #00a8a8;
+  --bg: #f3f6fa;
+  --text: #222;
+  --card: #ffffff;
+  --border: #dcdfe3;
+  --radius: 8px;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  min-height: 100vh;
+  /*background-image: url('/img/teladefundo-cinema.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;*/
+}
+
+/* ---------- Menu ---------- */
+.menu {
+  background: var(--card);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.menu a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Container ---------- */
+.container {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 18px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: var(--primary-dark);
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+h2 {
+  margin-top: 28px;
+  color: var(--primary-dark);
+  font-size: 1.3rem;
+}
+
+/* ---------- Formulários ---------- */
+form {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+textarea,
+select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 6px;
+  font-size: 15px;
+  background: #fafafa;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 120, 215, 0.2);
+  outline: none;
+}
+
+/* ---------- Botões ---------- */
+button {
+  padding: 10px 16px;
+  border: 0;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.1s;
+  width: fit-content;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Botão verde usado em “Comprar ingresso” */
+.btn-buy {
+  background: #2e9e54;
+  margin-top: 10px;
+}
+.btn-buy:hover {
+  background: #258446;
+}
+
+/* ---------- Cards da página inicial ---------- */
+.cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 240px;
+  text-align: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Listas e Sessões ---------- */
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 12px;
+}
+
+ul li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s ease;
+}
+
+ul li:hover {
+  transform: scale(1.01);
+}
+
+small {
+  color: #666;
+  display: block;
+  margin-top: 6px;
+}
+
+/* ---------- Responsividade ---------- */
+@media (max-width: 600px) {
+  .menu {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  form {
+    padding: 16px;
+  }
+}

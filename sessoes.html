@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sessões Disponíveis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="menu">
+    <a href="index.html">Início</a>
+    <a href="cadastro-filmes.html">Cadastro de Filmes</a>
+    <a href="cadastro-salas.html">Cadastro de Salas</a>
+    <a href="cadastro-sessoes.html">Cadastro de Sessões</a>
+    <a href="venda-ingressos.html">Venda de Ingressos</a>
+    <a href="sessoes.html">Listagem de Sessões</a>
+  </nav>
+
+  <main class="container">
+    <h1>Sessões Disponíveis</h1>
+
+    <ul id="lista-sessoes-disponiveis"></ul>
+  </main>
+
+  <script src="scripts.js"></script>
+  <script>
+    function renderDisponiveis() {
+      const ul = document.getElementById('lista-sessoes-disponiveis');
+      ul.innerHTML = '';
+      const sessoes = getStorageArray('sessoes');
+      const filmes = getStorageArray('filmes');
+      const salas = getStorageArray('salas');
+
+      if (sessoes.length === 0) {
+        ul.innerHTML = '<li>Nenhuma sessão cadastrada.</li>';
+        return;
+      }
+
+      sessoes.forEach(sess => {
+        const filme = filmes.find(f => f.id === sess.filmeId) || { titulo: '—' };
+        const sala = salas.find(s => s.id === sess.salaId) || { nome: '—' };
+
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <div>
+            <strong>${filme.titulo}</strong> — ${sala.nome} — ${formatDateTime(sess.datahora)}
+            <div>Preço: R$ ${sess.preco.toFixed(2)}</div>
+            <button class="btn-buy" data-id="${sess.id}">Comprar Ingresso</button>
+          </div>`;
+        ul.appendChild(li);
+      });
+
+      // listeners comprar
+      document.querySelectorAll('.btn-buy').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const id = this.getAttribute('data-id');
+          location.href = `venda-ingressos.html?sessaoId=${encodeURIComponent(id)}`;
+        });
+      });
+    }
+
+    renderDisponiveis();
+  </script>
+</body>
+</html>

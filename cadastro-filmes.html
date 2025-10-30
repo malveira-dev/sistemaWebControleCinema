@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro de Filmes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="menu">
+    <a href="index.html">Início</a>
+    <a href="cadastro-filmes.html">Cadastro de Filmes</a>
+    <a href="cadastro-salas.html">Cadastro de Salas</a>
+    <a href="cadastro-sessoes.html">Cadastro de Sessões</a>
+    <a href="venda-ingressos.html">Venda de Ingressos</a>
+    <a href="sessoes.html">Listagem de Sessões</a>
+  </nav>
+
+  <main class="container">
+    <h1>Cadastro de Filmes</h1>
+
+    <form id="form-filme">
+      <label>Título
+        <input type="text" id="titulo" required />
+      </label>
+
+      <label>Descrição
+        <textarea id="descricao" rows="3"></textarea>
+      </label>
+
+      <label>Gênero
+        <select id="genero">
+          <option value="Ação">Ação</option>
+          <option value="Comédia">Comédia</option>
+          <option value="Drama">Drama</option>
+          <option value="Terror">Terror</option>
+          <option value="Animação">Animação</option>
+          <option value="Documentário">Documentário</option>
+        </select>
+      </label>
+
+      <label>Classificação Indicativa
+        <select id="classificacao">
+          <option value="Livre">Livre</option>
+          <option value="10">10</option>
+          <option value="12">12</option>
+          <option value="14">14</option>
+          <option value="16">16</option>
+          <option value="18">18</option>
+        </select>
+      </label>
+
+      <label>Duração (min)
+        <input type="number" id="duracao" min="1" required />
+      </label>
+
+      <label>Data de Estreia
+        <input type="date" id="estreia" />
+      </label>
+
+      <button type="submit">Salvar Filme</button>
+    </form>
+
+    <section>
+      <h2>Filmes Cadastrados</h2>
+      <ul id="lista-filmes"></ul>
+    </section>
+  </main>
+
+  <script src="scripts.js"></script>
+  <script>
+    // página específica - adicionar listener
+    document.getElementById('form-filme').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const filme = {
+        id: generateId(),
+        titulo: document.getElementById('titulo').value.trim(),
+        descricao: document.getElementById('descricao').value.trim(),
+        genero: document.getElementById('genero').value,
+        classificacao: document.getElementById('classificacao').value,
+        duracao: Number(document.getElementById('duracao').value),
+        estreia: document.getElementById('estreia').value
+      };
+      saveToStorageArray('filmes', filme);
+      this.reset();
+      renderFilmes();
+      alert('Filme salvo!');
+    });
+
+    function renderFilmes() {
+      const ul = document.getElementById('lista-filmes');
+      ul.innerHTML = '';
+      const filmes = getStorageArray('filmes');
+      filmes.forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = `${f.titulo} (${f.genero}) - ${f.classificacao} - ${f.duracao} min`;
+        ul.appendChild(li);
+      });
+    }
+
+    // init
+    renderFilmes();
+  </script>
+</body>
+</html>
